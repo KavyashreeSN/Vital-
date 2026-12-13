@@ -1,0 +1,623 @@
+.goals-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(26px, 5vw, 54px) clamp(16px, 4vw, 40px) calc(82px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--mm-text, #f7f8fb);
+  font-family: inherit;
+  background: #000;
+}
+
+.goals-page .brand-logo {
+  margin-bottom: clamp(30px, 5vw, 48px);
+  color: var(--mm-text, #f7f8fb);
+}
+
+.goals-page .section {
+  width: 100%;
+}
+
+.goals-page .header-section {
+  max-width: 720px;
+  text-align: center;
+}
+
+.goals-page .page-title {
+  margin: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--mm-text, #f7f8fb);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  background: linear-gradient(110deg, #ffffff, #e6e1ff 64%, var(--mm-accent, #b9aaff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.goals-page .page-title svg {
+  color: var(--mm-accent, #b9aaff);
+  -webkit-text-fill-color: initial;
+  filter: drop-shadow(0 4px 12px rgba(var(--mm-mode-rgb, 168, 143, 255), 0.24));
+}
+
+.goals-page .daily-quote {
+  max-width: 620px;
+  margin: 0 auto clamp(34px, 6vw, 54px);
+  color: var(--mm-text-muted, rgba(226, 230, 239, 0.68));
+  font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+  font-style: normal;
+  font-weight: 480;
+  line-height: 1.6;
+  animation: goalsQuoteIn 700ms ease both;
+}
+
+@keyframes goalsQuoteIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Progress overview */
+.goals-page .progress-overview {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.goals-page .progress-card {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--mm-glass-border, rgba(255, 255, 255, 0.13));
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.025)),
+    rgba(13, 15, 22, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 44px rgba(0, 0, 0, 0.26);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .goals-page .progress-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 22px 52px rgba(0, 0, 0, 0.34);
+  }
+}
+
+.goals-page .ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.goals-page .ring-content {
+  position: absolute;
+  text-align: center;
+}
+
+.goals-page .progress-text {
+  color: var(--mm-text, #f7f8fb);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.goals-page .ring-title {
+  margin-top: 0.2rem;
+  color: var(--mm-accent, #b9aaff);
+  font-size: 0.9rem;
+}
+
+/* Pillars and goal cards use gradients instead of a blur per repeated item. */
+.goals-page .pillars-section {
+  max-width: 1000px;
+  margin-bottom: clamp(36px, 6vw, 58px);
+}
+
+.goals-page .pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(14px, 2.4vw, 22px);
+}
+
+.goals-page .pillar-card {
+  min-height: 188px;
+  padding: 24px 21px;
+  position: relative;
+  overflow: hidden;
+  color: var(--mm-text, #f7f8fb);
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  border: 1px solid var(--mm-glass-border, rgba(255, 255, 255, 0.13));
+  border-radius: 21px;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.025) 55%, rgba(var(--mm-mode-rgb, 168, 143, 255), 0.045)),
+    rgba(12, 14, 20, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 44px rgba(0, 0, 0, 0.25);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.goals-page .pillar-card::before {
+  content: "";
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  top: -76px;
+  left: -48px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.12);
+  filter: blur(24px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .goals-page .pillar-card:hover {
+    border-color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.32);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 24px 58px rgba(0, 0, 0, 0.34),
+      0 8px 28px rgba(var(--mm-mode-rgb, 168, 143, 255), 0.07);
+  }
+}
+
+.goals-page .pillar-icon {
+  margin-bottom: 0.8rem;
+  color: var(--mm-accent, #b9aaff);
+  font-size: 1.55rem;
+  filter: drop-shadow(0 6px 14px rgba(var(--mm-mode-rgb, 168, 143, 255), 0.2));
+}
+
+.goals-page .pillar-card h3 {
+  margin: 0 0 0.55rem;
+  color: var(--mm-text, #f7f8fb);
+  font-size: 1.14rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.goals-page .pillar-card p {
+  margin: 0;
+  color: var(--mm-text-muted, rgba(226, 230, 239, 0.68));
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.goals-page .pillar-card .challenge {
+  margin-top: 10px;
+  color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.86);
+  font-size: 0.78rem;
+}
+
+/* Topic mode is primary page chrome, so it gets the full glass treatment. */
+.goals-page .topic-section {
+  width: min(780px, 100%);
+  margin: 0 auto clamp(38px, 6vw, 56px);
+  padding: clamp(17px, 3vw, 24px);
+  border: 1px solid var(--mm-glass-border, rgba(255, 255, 255, 0.13));
+  border-radius: var(--mm-radius-panel, 24px);
+  background: var(--mm-glass-strong, rgba(17, 19, 27, 0.78));
+  box-shadow:
+    inset 0 1px 0 var(--mm-glass-highlight, rgba(255, 255, 255, 0.2)),
+    var(--mm-glass-shadow, 0 22px 60px rgba(0, 0, 0, 0.38));
+  -webkit-backdrop-filter: blur(var(--mm-glass-blur, 24px)) saturate(135%);
+  backdrop-filter: blur(var(--mm-glass-blur, 24px)) saturate(135%);
+}
+
+.goals-page .topic-header {
+  margin-bottom: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.goals-page .topic-header h2 {
+  margin: 0;
+  color: var(--mm-text, #f7f8fb);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+
+.goals-page .topic-actions .cancel-btn {
+  min-height: 38px;
+  padding: 7px 15px;
+  color: var(--mm-text-muted, rgba(226, 230, 239, 0.68));
+  font-size: 0.85rem;
+  font-weight: 560;
+  border: 1px solid var(--mm-glass-border, rgba(255, 255, 255, 0.13));
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.045));
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.goals-page .topic-actions .cancel-btn:hover {
+  color: var(--mm-text, #f7f8fb);
+  border-color: rgba(255, 255, 255, 0.23);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.goals-page .topic-chat {
+  max-height: 400px;
+  margin-bottom: 14px;
+  padding: 8px 4px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.goals-page .topic-msg {
+  max-width: min(78%, 560px);
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+  color: var(--mm-text, #f7f8fb);
+  font-size: 0.94rem;
+  line-height: 1.48;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.goals-page .topic-msg.bot {
+  align-self: flex-start;
+  border-bottom-left-radius: 7px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.045));
+}
+
+.goals-page .topic-msg.user {
+  align-self: flex-end;
+  border-color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.24);
+  border-bottom-right-radius: 7px;
+  background: linear-gradient(145deg, rgba(var(--mm-mode-rgb, 168, 143, 255), 0.26), rgba(var(--mm-mode-rgb, 168, 143, 255), 0.11));
+}
+
+.goals-page .topic-input-bar {
+  position: sticky;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 10;
+  width: 100%;
+  margin: 0 auto;
+  padding: 7px 7px 7px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--mm-glass-border, rgba(255, 255, 255, 0.13));
+  border-radius: var(--mm-radius-control, 18px);
+  background: var(--mm-glass, rgba(20, 23, 31, 0.54));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 16px 38px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.goals-page .topic-input-bar:focus-within {
+  border-color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 42px rgba(0, 0, 0, 0.34),
+    0 0 0 3px rgba(var(--mm-mode-rgb, 168, 143, 255), 0.08);
+}
+
+.goals-page .topic-input-bar .topic-input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 3px;
+  flex: 1;
+  resize: none;
+  color: var(--mm-text, #f7f8fb);
+  font-size: 16px;
+  font-weight: 480;
+  line-height: 1.4;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.goals-page .topic-input-bar .topic-input::placeholder {
+  color: rgba(226, 230, 239, 0.46);
+}
+
+.goals-page .topic-input-bar .save-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  color: #15151c;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52), transparent 48%),
+    var(--mm-accent, #b9aaff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 20px rgba(var(--mm-mode-rgb, 168, 143, 255), 0.23);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.goals-page .topic-input-bar .save-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.goals-page .topic-input-bar .save-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Goals list */
+.goals-page .list-section {
+  max-width: 640px;
+}
+
+.goals-page .goals-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.goals-page .goal-card {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)), rgba(10, 12, 18, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .goals-page .goal-card:hover {
+    border-color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.26);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 38px rgba(0, 0, 0, 0.28);
+  }
+}
+
+.goals-page .goal-info h3 {
+  margin: 0;
+  color: var(--mm-text, #f7f8fb);
+  font-size: 1.05rem;
+  font-weight: 620;
+}
+
+.goals-page .goal-info p {
+  margin: 4px 0 0;
+  color: var(--mm-text-muted, rgba(226, 230, 239, 0.68));
+  font-size: 0.84rem;
+}
+
+.goals-page .goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.goals-page .icon {
+  color: var(--mm-text-muted, rgba(226, 230, 239, 0.68));
+  cursor: pointer;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.goals-page .icon:hover {
+  color: var(--mm-accent, #b9aaff);
+  transform: scale(1.12);
+}
+
+.goals-page .flame {
+  color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.76);
+}
+
+/* Modal */
+.goals-page .goals-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 3, 7, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.goals-page .goal-modal {
+  width: min(500px, 100%);
+  padding: clamp(22px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--mm-text, #f7f8fb);
+  border: 1px solid var(--mm-glass-border, rgba(255, 255, 255, 0.13));
+  border-radius: var(--mm-radius-panel, 24px);
+  background: var(--mm-glass-strong, rgba(17, 19, 27, 0.78));
+  box-shadow:
+    inset 0 1px 0 var(--mm-glass-highlight, rgba(255, 255, 255, 0.2)),
+    var(--mm-glass-shadow, 0 22px 60px rgba(0, 0, 0, 0.38));
+  -webkit-backdrop-filter: blur(var(--mm-glass-blur, 24px)) saturate(135%);
+  backdrop-filter: blur(var(--mm-glass-blur, 24px)) saturate(135%);
+}
+
+.goals-page .goal-modal h2 {
+  margin: 0 0 4px;
+  color: var(--mm-text, #f7f8fb);
+  font-size: 1.55rem;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+
+.goals-page .categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.goals-page .category-chip {
+  padding: 0.45rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--mm-text-muted, rgba(226, 230, 239, 0.68));
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.goals-page .category-chip.active {
+  color: var(--mm-text, #f7f8fb);
+  border-color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.34);
+  background: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.14);
+}
+
+.goals-page .goal-modal input,
+.goals-page .goal-modal select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.95rem;
+  color: var(--mm-text, #f7f8fb);
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.goals-page .goal-modal input:focus,
+.goals-page .goal-modal select:focus {
+  border-color: rgba(var(--mm-mode-rgb, 168, 143, 255), 0.42);
+  box-shadow: 0 0 0 3px rgba(var(--mm-mode-rgb, 168, 143, 255), 0.09);
+}
+
+.goals-page .goal-modal option {
+  color: var(--mm-text, #f7f8fb);
+  background: #151821;
+}
+
+.goals-page .goals-modal-actions {
+  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+}
+
+.goals-page .goal-modal__cancel,
+.goals-page .goal-modal__save {
+  min-height: 42px;
+  padding: 0.6rem 1rem;
+  font-weight: 620;
+  border-radius: 13px;
+  transition: transform 150ms ease, filter 150ms ease, background 150ms ease;
+}
+
+.goals-page .goal-modal__cancel {
+  color: var(--mm-text-muted, rgba(226, 230, 239, 0.68));
+  border: 1px solid var(--mm-glass-border, rgba(255, 255, 255, 0.13));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.045));
+}
+
+.goals-page .goal-modal__save {
+  color: #15151c;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent 50%),
+    var(--mm-accent, #b9aaff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 8px 22px rgba(var(--mm-mode-rgb, 168, 143, 255), 0.22);
+}
+
+.goals-page .goal-modal__save:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.goals-page button:focus-visible,
+.goals-page .pillar-card:focus-visible {
+  outline: 2px solid var(--mm-focus, #ab9aff);
+  outline-offset: 3px;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  @supports not (-webkit-backdrop-filter: blur(1px)) {
+    .goals-page .topic-section,
+    .goals-page .goal-modal {
+      background: #131620;
+    }
+
+    .goals-page .topic-input-bar {
+      background: #171a24;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .goals-page .pillar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .goals-page .pillar-card {
+    min-height: 0;
+  }
+
+  .goals-page .topic-section {
+    border-radius: 21px;
+  }
+
+  .goals-page .topic-msg {
+    max-width: 88%;
+  }
+
+  .goals-page .topic-actions .cancel-btn {
+    min-height: 42px;
+  }
+
+  .goals-page .goal-modal__cancel,
+  .goals-page .goal-modal__save {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goals-page .daily-quote {
+    animation: none;
+  }
+
+  .goals-page .progress-card,
+  .goals-page .pillar-card,
+  .goals-page .goal-card,
+  .goals-page .icon,
+  .goals-page .topic-input-bar,
+  .goals-page .topic-input-bar .save-btn,
+  .goals-page .goal-modal__cancel,
+  .goals-page .goal-modal__save {
+    transition: none;
+  }
+}

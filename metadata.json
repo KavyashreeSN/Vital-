@@ -1,0 +1,6 @@
+{
+  "name": "Vital Sense",
+  "description": "Your private space to think, feel, plan, and move forward with Therapy, Doctor, Work, and Personal AI companion modes, voice chat, mood tracking, journaling, and goal planning.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
